@@ -1,0 +1,7 @@
+2026-12-01 INFO call=101 answered
+2026-12-01 ERROR call=102 timeout
+2026-12-01 INFO call=104 answered
+2026-12-02 WARN call=103 retry
+2026-12-02 ERROR call=105 timeout
+2026-12-02 ERROR call=106 busy
+2026-12-03 INFO call=107 answered

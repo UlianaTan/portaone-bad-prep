@@ -1,0 +1,1 @@
+-- sql.5: умова в modules/02-sql.md. Напиши SQL тут.

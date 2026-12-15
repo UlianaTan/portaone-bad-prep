@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: training-admin
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - calls-db:/var/lib/postgresql/data
+  ssh:
+    build:
+      context: .
+      dockerfile: ssh.Dockerfile
+    ports:
+      - "127.0.0.1:2222:22"
+
+volumes:
+  calls-db:
