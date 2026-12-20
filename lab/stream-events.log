@@ -1,0 +1,12 @@
+2026-12-01|INFO|api|service started
+2026-12-01|ERROR|auth|invalid token
+2026-12-01|WARNING|db|retry scheduled
+2026-12-01|INFO|worker|job started
+2026-12-02|ERROR|db|connection timeout
+2026-12-02|WARNING|api|slow request
+2026-12-02|ERROR|auth|invalid token
+2026-12-02|INFO|api|health check
+2026-12-03|WARNING|db|retry scheduled
+2026-12-03|ERROR|db|connection timeout
+2026-12-03|ERROR|worker|job failed
+2026-12-03|INFO|worker|job completed
