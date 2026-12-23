@@ -10,6 +10,30 @@ docker run --rm -it -v "$PWD/lab:/lab:ro" ubuntu:24.04 bash
 
 У контейнері `uname -s` покаже Linux. `ls /lab` покаже навчальні файли, зокрема calls.log. Записуй нові файли у `/tmp` або домашню папку контейнера. При виході `exit` контейнер цього сценарію очищається. Для systemd можна використовувати навчальну Ubuntu VM.
 
+### Ubuntu. Права доступу
+
+Для [вправ з власниками й дозволами](../modules/01-linux.md#38-практична-робота-та-підготовка-до-співбесіди) запусти окремий контейнер Ubuntu без монтування каталогів Mac. Першу команду виконай на Mac, решту — всередині контейнера.
+
+```bash
+docker run --rm -it --network none ubuntu:24.04 bash
+```
+
+Контейнер стартує з shell root. Підготуй три навчальні облікові записи й один робочий каталог. У `/tmp/bad-perms` працюватиме власник `labowner`. Учасники `labowner` і `labreader` мають спільну додаткову групу `badteam`, а `laboutside` перебуває поза нею.
+
+```bash
+groupadd badteam
+useradd -m -U -s /bin/bash labowner
+useradd -m -U -s /bin/bash labreader
+useradd -m -U -s /bin/bash laboutside
+usermod -aG badteam labowner
+usermod -aG badteam labreader
+install -d -o labowner -g labowner -m 755 /tmp/bad-perms
+```
+
+`-U` створює однойменну основну групу, а `-aG` додає до списку додаткових груп. Для перевірки одного запуску під іншим UID використовуй форму `runuser -u USER -- COMMAND`. Наприклад, `runuser -u labreader -- id` покаже групи процесу, який виконуватиме вправу. Для інтерактивного сеансу запусти `runuser -u labowner -- bash`. Введи `exit` у ньому, щоб повернутися в shell root, а потім ще раз у shell root, щоб завершити контейнер.
+
+[Docker · драйвер мережі none](https://docs.docker.com/engine/network/drivers/none/) · [Ubuntu · runuser(1)](https://manpages.ubuntu.com/manpages/noble/man1/runuser.1.html)
+
 ## SSH
 
 Запускаємо сервер лише на 127.0.0.1. Створи окрему пару ключів для вправи, файли залишаться в ігнорованій Git папці work. Вкажи парольну фразу, якщо хочеш відпрацювати її введення. Команду генерації виконай один раз.
